@@ -10,6 +10,9 @@ export type HomeStackParamList = {
   AIAssistant: undefined;
   Forums: undefined;
   Settings: undefined;
+  Monitor: undefined;
+  LiveFeed: undefined;
+  SensorDashboard: undefined;
 };
 
 export type RootStackParamList = {

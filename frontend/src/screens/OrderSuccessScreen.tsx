@@ -75,7 +75,7 @@ export default function OrderSuccessScreen() {
                     <View style={styles.detailRow}>
                         <Text style={styles.detailLabel}>Total Amount:</Text>
                         <Text style={styles.detailValue}>
-                            {Number(order.total || order.total_amount || order.totalAmount || 0).toLocaleString('en-US')} XAF
+                            {Number(order.total || 0).toLocaleString('en-US')} XAF
                         </Text>
                     </View>
                     <View style={styles.detailRow}>

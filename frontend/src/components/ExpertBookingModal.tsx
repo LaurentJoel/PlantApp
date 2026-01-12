@@ -34,8 +34,7 @@ export default function ExpertBookingModal({
     const [paymentMethod, setPaymentMethod] = useState<'mtn' | 'orange'>('mtn');
     const [phoneNumber, setPhoneNumber] = useState('');
 
-    // Handle both snake_case and camelCase from API
-    const hourlyRate = expert.hourly_rate || expert.hourlyRate || 0;
+    const hourlyRate = expert.hourlyRate || 0;
     const totalCost = (hourlyRate / 60) * duration;
 
     const handleBooking = async () => {

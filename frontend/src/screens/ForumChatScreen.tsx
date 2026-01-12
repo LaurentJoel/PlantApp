@@ -32,9 +32,9 @@ interface ChatMessage {
     createdAt: string;
     sender: {
         id: string;
-        first_name: string;
-        last_name: string;
-        profile_image_url?: string;
+        firstName: string;
+        lastName: string;
+        profileImageUrl?: string;
     };
 }
 
@@ -226,8 +226,8 @@ export default function ForumChatScreen() {
 
     const renderMessage = ({ item, index }: { item: ChatMessage; index: number }) => {
         const isOwnMessage = item.sender?.id === user?.id;
-        const itemDate = item.created_at || item.createdAt;
-        const prevDate = messages[index - 1]?.created_at || messages[index - 1]?.createdAt;
+        const itemDate = item.createdAt;
+        const prevDate = messages[index - 1]?.createdAt;
         const showDateHeader = index === 0 || formatDate(itemDate) !== formatDate(prevDate);
 
         return (
@@ -240,12 +240,12 @@ export default function ForumChatScreen() {
                 <View style={[styles.messageContainer, isOwnMessage && styles.ownMessageContainer]}>
                     {!isOwnMessage && (
                         <View style={styles.avatarContainer}>
-                            {(item.sender?.profile_image_url || item.sender?.profile_image) ? (
-                                <Image source={{ uri: item.sender.profile_image_url || item.sender.profile_image }} style={styles.avatar} />
+                            {item.sender?.profileImageUrl ? (
+                                <Image source={{ uri: item.sender.profileImageUrl }} style={styles.avatar} />
                             ) : (
                                 <View style={[styles.avatar, styles.defaultAvatar]}>
                                     <Text style={styles.avatarText}>
-                                        {((item.sender?.first_name || item.sender?.firstName)?.[0] || '?').toUpperCase()}
+                                        {(item.sender?.firstName?.[0] || '?').toUpperCase()}
                                     </Text>
                                 </View>
                             )}
@@ -254,7 +254,7 @@ export default function ForumChatScreen() {
                     <View style={[styles.messageBubble, isOwnMessage ? styles.ownBubble : styles.otherBubble]}>
                         {!isOwnMessage && (
                             <Text style={styles.senderName}>
-                                {item.sender?.first_name || item.sender?.firstName} {item.sender?.last_name || item.sender?.lastName}
+                                {item.sender?.firstName} {item.sender?.lastName}
                             </Text>
                         )}
                         <Text style={[styles.messageText, isOwnMessage && styles.ownMessageText]}>

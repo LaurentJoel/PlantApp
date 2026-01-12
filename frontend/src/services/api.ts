@@ -36,6 +36,34 @@ export const BASE_URL = makeBaseUrl();
 // Log the effective base URL to help debug device connectivity
 console.log('[api] BASE_URL=', BASE_URL);
 
+function toCamelCaseKey(key: string): string {
+    return key.replace(/_([a-z])/g, (_m, c: string) => c.toUpperCase());
+}
+
+function normalizeApiData(value: unknown): unknown {
+    if (Array.isArray(value)) {
+        return value.map(normalizeApiData);
+    }
+
+    if (value && typeof value === 'object') {
+        const obj = value as Record<string, unknown>;
+        const out: Record<string, unknown> = {};
+
+        for (const [key, v] of Object.entries(obj)) {
+            const camelKey = key.includes('_') ? toCamelCaseKey(key) : key;
+
+            // Prefer existing camelCase key when both exist.
+            if (camelKey in out) continue;
+
+            out[camelKey] = normalizeApiData(v);
+        }
+
+        return out;
+    }
+
+    return value;
+}
+
 export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     try {
         // Automatically include auth token if available
@@ -80,10 +108,13 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
             throw new Error(data || `HTTP ${res.status}`);
         }
 
+        const normalizedData = normalizeApiData(parsedData) as any;
+
         if (!res.ok) {
-            throw new Error(parsedData.error || parsedData.message || `HTTP ${res.status}`);
+            throw new Error(normalizedData.error || normalizedData.message || `HTTP ${res.status}`);
         }
-        return parsedData;
+
+        return normalizedData as T;
     } catch (error: any) {
         if (error.message.includes('Network request failed')) {
             throw new Error('Could not connect to server. Please check your network connection.');

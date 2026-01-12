@@ -28,6 +28,7 @@ import ForumsScreen from '../screens/ForumsScreen';
 import ForumChatScreen from '../screens/ForumChatScreen';
 import NewForumPostScreen from '../screens/NewForumPostScreen';
 import SettingsScreen from '../screens/SettingsScreen';
+import MonitorScreen from '../screens/MonitorScreen';
 
 // Admin screens
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
@@ -113,6 +114,15 @@ function MainTabs() {
         options={{
           tabBarIcon: ({ color }: { color: string }) => (
             <MaterialCommunityIcons name="home" color={color} size={26} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Monitor"
+        component={MonitorScreen}
+        options={{
+          tabBarIcon: ({ color }: { color: string }) => (
+            <MaterialCommunityIcons name="monitor-dashboard" color={color} size={26} />
           ),
         }}
       />
